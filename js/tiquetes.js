@@ -40,6 +40,9 @@
     }
   });
 
+  // Lo usa js/organizador.js
+  window.GT_GRID = { live, cells, pad, cfg };
+
   if (!live) return; // ---- desde aquí, solo con la venta habilitada ----
 
   note.innerHTML = "<span>ⓘ</span> Toca un número dorado para comprarlo. Los números en gris ya fueron vendidos y los punteados están en proceso de pago.";
@@ -47,6 +50,7 @@
   const headers = { apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${cfg.supabaseAnonKey}` };
   let states = {};
 
+  window.GT_GRID.states = () => states;
   async function refresh() {
     try {
       const r = await fetch(`${api}/rest/v1/estado_tiquetes?select=numero,estado&estado=neq.disponible`, { headers });
@@ -58,7 +62,7 @@
         const st = states[i] || "disponible";
         c.classList.toggle("is-sold", st === "vendido");
         c.classList.toggle("is-held", st === "reservado");
-        c.disabled = st !== "disponible";
+        c.disabled = st !== "disponible" && !grid.classList.contains("is-admin");
         c.setAttribute("aria-label", `Número ${pad(i)} ${st === "vendido" ? "vendido" : st === "reservado" ? "en proceso de pago" : "disponible"}`);
       });
       const libres = 1000 - rows.length;
@@ -67,6 +71,7 @@
       status.textContent = "SIN CONEXIÓN";
     }
   }
+  window.GT_GRID.refresh = refresh;
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, 20000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
@@ -76,6 +81,10 @@
   grid.addEventListener("click", (e) => {
     const c = e.target.closest(".ticket-number");
     if (!c || c.disabled) return;
+    if (grid.classList.contains("is-admin") && (c.classList.contains("is-sold") || c.classList.contains("is-held"))) {
+      document.dispatchEvent(new CustomEvent("gt-admin-ticket", { detail: Number(c.dataset.n) }));
+      return;
+    }
     chosen = Number(c.dataset.n);
     document.getElementById("buy-number").textContent = pad(chosen);
     errorBox.hidden = true;
