@@ -97,6 +97,13 @@ Cuando todo funcione: cambia las llaves y secretos a los de **producción** (`pu
 
 > Los nombres de los campos y firmas de Wompi se escribieron siguiendo su documentación (Web Checkout con firma de integridad SHA-256 y eventos con checksum). Si alguna prueba en Sandbox falla con "firma inválida", revisa https://docs.wompi.co → *Widget & Checkout Web* y *Eventos*.
 
+## Confirmación: animación y correo
+
+- **Página de gracias** (`gracias.html`): después de pagar, los números giran como una máquina de la suerte hasta caer en el número comprado, con brillo y destellos dorados. Tiene botones para **descargar el ticket** y **compartirlo en los estados** (en celulares que lo permiten).
+  Vista previa sin pagar: `https://aynarascc.github.io/GT-YNV/gracias.html?demo=777`
+- **Correo**: incluye el **GIF animado del ticket** con el número comprado (`assets/tickets/000.gif` … `999.gif`). Gmail, Apple Mail y la app de correo del celular lo muestran animado; Outlook de computador muestra el ticket quieto. Para que la imagen cargue, el secreto `SITIO_URL` debe ser la dirección de la página publicada (paso 4).
+- Si algún día cambia el diseño del ticket, los GIFs se vuelven a generar con `tools/generar-tickets-gif.py`.
+
 ## Seguridad (ya incluida)
 - La página pública **solo** puede ver número + estado. Cédulas, nombres y teléfonos no se pueden leer desde el navegador.
 - Dos personas no pueden apartar el mismo número (lo controla la base de datos).
