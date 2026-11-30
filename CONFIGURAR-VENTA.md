@@ -99,8 +99,7 @@ Cuando todo funcione: cambia las llaves y secretos a los de **producción** (`pu
 
 ## Confirmación: animación y correo
 
-- **Página de gracias** (`gracias.html`): después de pagar, los números giran como una máquina de la suerte hasta caer en el número comprado, con brillo y destellos dorados. Tiene botones para **descargar el ticket** y **compartirlo en los estados** (en celulares que lo permiten).
-  Vista previa sin pagar: `https://aynarascc.github.io/GT-YNV/gracias.html?demo=777`
+- **Página de gracias** (`gracias.html`): solo confirma el resultado del pago y el número. El ticket animado **no** se muestra en la página: llega al correo.
 - **Correo**: incluye el **GIF animado del ticket** con el número comprado (`assets/tickets/000.gif` … `999.gif`). Gmail, Apple Mail y la app de correo del celular lo muestran animado; Outlook de computador muestra el ticket quieto. Para que la imagen cargue, el secreto `SITIO_URL` debe ser la dirección de la página publicada (paso 4).
 - Si algún día cambia el diseño del ticket, los GIFs se vuelven a generar con `tools/generar-tickets-gif.py`.
 
