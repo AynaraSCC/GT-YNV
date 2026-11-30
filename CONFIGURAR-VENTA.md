@@ -66,10 +66,12 @@ supabase secrets set \
   VALOR_TIQUETE_COP=50000 \
   SITIO_URL=https://aynarascc.github.io/GT-YNV \
   BREVO_API_KEY=xkeysib-xxx \
-  CORREO_REMITENTE=correo-verificado@ejemplo.com
+  CORREO_REMITENTE=correo-verificado@ejemplo.com \
+  ORGANIZADOR_CODIGO=EL-CODIGO-DEL-ORGANIZADOR
 
 supabase functions deploy reservar
 supabase functions deploy wompi-webhook --no-verify-jwt
+supabase functions deploy organizador
 ```
 
 (Los secretos también se pueden poner desde el panel: **Edge Functions → Secrets**.)
@@ -102,6 +104,15 @@ Cuando todo funcione: cambia las llaves y secretos a los de **producción** (`pu
 - **Página de gracias** (`gracias.html`): solo confirma el resultado del pago y el número. El ticket animado **no** se muestra en la página: llega al correo.
 - **Correo**: incluye el **GIF animado del ticket** con el número comprado (`assets/tickets/000.gif` … `999.gif`). Gmail, Apple Mail y la app de correo del celular lo muestran animado; Outlook de computador muestra el ticket quieto. Para que la imagen cargue, el secreto `SITIO_URL` debe ser la dirección de la página publicada (paso 4).
 - Si algún día cambia el diseño del ticket, los GIFs se vuelven a generar con `tools/generar-tickets-gif.py`.
+
+## Acceso de organizador
+
+Al final de la página hay un botón **"Acceso de organizador"**. Con el código correcto, la cuadrícula entra en *modo organizador*:
+- al tocar un número vendido se ve la ficha del comprador (nombre, cédula, celular con botón de WhatsApp, correo, celebración, fecha, referencia);
+- el buscador abre directamente la ficha del número;
+- arriba aparecen los vendidos, el dinero recaudado y un botón para **descargar todo en Excel**.
+
+El código **no está escrito en la página** (el repositorio es público): se guarda en Supabase como el secreto `ORGANIZADOR_CODIGO` y lo revisa la función `organizador`. Para cambiarlo: `supabase secrets set ORGANIZADOR_CODIGO=nuevo-codigo`.
 
 ## Seguridad (ya incluida)
 - La página pública **solo** puede ver número + estado. Cédulas, nombres y teléfonos no se pueden leer desde el navegador.

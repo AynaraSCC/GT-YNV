@@ -193,6 +193,11 @@
         <div><span>VALOR POR TICKET</span><strong>$50.000 COP</strong></div>
         <div><span>DISPONIBLES</span><strong class="demo-status" id="ticket-status">VISTA DE DEMOSTRACIÓN</strong></div>
       </div>
+      <div class="org-bar" id="org-bar" hidden>
+        <div><span class="org-badge">MODO ORGANIZADOR</span><p>Toca un número vendido para ver los datos del comprador.</p></div>
+        <dl><div><dt>Vendidos</dt><dd id="org-sold">0</dd></div><div><dt>Recaudado</dt><dd id="org-total">$0</dd></div></dl>
+        <div class="org-actions"><button type="button" class="button button-outline" id="org-export">Descargar Excel <span>↓</span></button><button type="button" class="org-exit" id="org-exit">Salir</button></div>
+      </div>
       <div class="ticket-tools">
         <label class="ticket-search"><span>Buscar número</span><input type="number" id="ticket-search" min="0" max="999" inputmode="numeric" placeholder="Ej. 777"></label>
         <ul class="ticket-legend" aria-label="Convenciones">
@@ -264,15 +269,42 @@
     </form>
   </dialog>
 
+  <dialog class="buy-dialog org-dialog" id="org-login" aria-labelledby="org-login-title">
+    <form id="org-login-form" novalidate>
+      <button type="button" class="buy-close" data-close aria-label="Cerrar">✕</button>
+      <span class="org-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+      <h3 id="org-login-title">Acceso de <em>organizador.</em></h3>
+      <p class="buy-sub">Escribe el código para ver la información de los compradores.</p>
+      <label>Código<input name="codigo" type="password" autocomplete="current-password" required></label>
+      <p class="buy-error" id="org-login-error" role="alert" hidden></p>
+      <button type="submit" class="button button-gold buy-submit">Entrar <span>→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="buy-dialog org-dialog" id="org-info" aria-labelledby="org-info-title">
+    <div class="org-info">
+      <button type="button" class="buy-close" data-close aria-label="Cerrar">✕</button>
+      <div class="buy-ticket"><span>GOLDEN TICKET</span><b id="org-info-number">000</b><small id="org-info-state">VENDIDO</small></div>
+      <h3 id="org-info-title">Nombre</h3>
+      <dl class="org-fields" id="org-info-fields"></dl>
+      <div class="org-contact">
+        <a class="button button-gold" id="org-info-wa" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+        <a class="button button-outline" id="org-info-mail">Correo <span>↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="assets/images/logo-yenova.png" alt="YeNoVa Cupcakes" width="520" height="243" loading="lazy"><span class="brand-name">GOLDEN <b>TICKET</b></span></a>
     <p>Una noche para recordar.</p>
     <a href="#inicio" class="back-top">VOLVER ARRIBA ↑</a>
+    <button type="button" class="organizer-btn" id="organizer-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Acceso de organizador</button>
     <small>© 2026 GOLDEN TICKET · YENOVA CUPCAKES · BOGOTÁ</small>
   </footer>
   <script src="js/config.js"></script>
   <script src="js/script.js"></script>
   <script src="js/tiquetes.js"></script>
+  <script src="js/organizador.js"></script>
   <script type="module" src="js/salon.js"></script>
 </body>
 </html>
