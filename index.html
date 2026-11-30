@@ -195,6 +195,11 @@
       </div>
       <div class="org-bar" id="org-bar" hidden>
         <div><span class="org-badge">MODO ORGANIZADOR</span><p>Toca un número vendido para ver los datos del comprador.</p></div>
+        <form class="org-search" id="org-search" novalidate>
+          <label for="org-search-input">¿Qué número cayó?</label>
+          <div><input id="org-search-input" type="text" inputmode="numeric" maxlength="3" pattern="[0-9]{1,3}" placeholder="000" autocomplete="off"><button type="submit" class="button button-gold">Buscar <span>→</span></button></div>
+          <p class="org-search-msg" id="org-search-msg" role="status" hidden></p>
+        </form>
         <dl><div><dt>Vendidos</dt><dd id="org-sold">0</dd></div><div><dt>Recaudado</dt><dd id="org-total">$0</dd></div></dl>
         <div class="org-actions"><button type="button" class="button button-outline" id="org-export">Descargar Excel <span>↓</span></button><button type="button" class="org-exit" id="org-exit">Salir</button></div>
       </div>

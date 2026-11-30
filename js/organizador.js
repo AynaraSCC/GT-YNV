@@ -85,7 +85,8 @@
       try { sessionStorage.setItem("gt-org", code); } catch (_) {}
       login.close();
       enter(list);
-      document.getElementById("tiquetes").scrollIntoView({ behavior: "smooth", block: "start" });
+      bar.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => searchInput.focus({ preventScroll: true }), 600);
     } catch (ex) {
       err.textContent = ex.message; err.hidden = false;
     } finally { submit.disabled = false; }
@@ -124,6 +125,31 @@
       mail.href = `mailto:${v.email}?subject=${encodeURIComponent(`Tu Golden Ticket #${G.pad(n)}`)}`; mail.hidden = false;
     }
     info.showModal();
+  });
+
+  // Buscador del organizador: "¿Qué número cayó?"
+  const searchForm = document.getElementById("org-search");
+  const searchInput = document.getElementById("org-search-input");
+  const searchMsg = document.getElementById("org-search-msg");
+  searchInput.addEventListener("input", () => { searchInput.value = searchInput.value.replace(/\D/g, "").slice(0, 3); searchMsg.hidden = true; });
+  searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = searchInput.value.trim();
+    if (!/^\d{1,3}$/.test(raw)) { searchMsg.textContent = "Escribe un número del 000 al 999."; searchMsg.hidden = false; return; }
+    const n = Number(raw);
+    searchInput.value = G.pad(n);
+    G.cells[n].classList.add("is-found");
+    setTimeout(() => G.cells[n].classList.remove("is-found"), 4000);
+    const v = ventas.get(n);
+    if (v && v.estado_pago === "APPROVED" || v && v.estado_pago === "CONFLICTO") {
+      searchMsg.hidden = true;
+      document.dispatchEvent(new CustomEvent("gt-admin-ticket", { detail: n }));
+    } else if (v) {
+      searchMsg.textContent = `El ${G.pad(n)} está en proceso de pago (todavía no está pagado).`; searchMsg.hidden = false;
+      document.dispatchEvent(new CustomEvent("gt-admin-ticket", { detail: n }));
+    } else {
+      searchMsg.textContent = `El ${G.pad(n)} no se vendió. Nadie tiene ese número.`; searchMsg.hidden = false;
+    }
   });
 
   // Buscar un número en modo organizador abre su ficha
